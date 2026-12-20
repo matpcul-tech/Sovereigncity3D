@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   backgroundColor: '#14120F',
   server: {
-    allowNavigation: ['*.supabase.co'],
+    allowNavigation: ['*.neon.tech'],
   },
   plugins: {
     SplashScreen: {

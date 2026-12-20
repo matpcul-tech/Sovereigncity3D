@@ -450,13 +450,12 @@ if(window.caches){
 }
 </script>
 <script>
-/* Classroom backend configuration — the deploy workflow replaces these
-   placeholders with the repo's Supabase secrets. Left unreplaced (local
-   dev, or secrets not set) the game runs fully in solo mode. */
-window.SC_SUPABASE_URL='%%SUPABASE_URL%%';
-window.SC_SUPABASE_ANON_KEY='%%SUPABASE_ANON_KEY%%';
+/* Classroom backend configuration: the public URL of the Sovereign City
+   Neon Function. It is not a secret: the function keeps the database
+   connection on the server. Leave it empty to run fully in solo mode. */
+window.SC_NEON_API='https://br-frosty-base-bm1f028i-scapi.compute.c-18.us-east-1.aws.neon.tech';
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="neon-client.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* =========================================================
@@ -606,10 +605,10 @@ let S=null;
 let _sb=null;
 function getSupabase(){
   if(_sb) return _sb;
-  const url=window.SC_SUPABASE_URL||'', key=window.SC_SUPABASE_ANON_KEY||'';
-  if(!url||url.indexOf('%%')>=0||!key||key.indexOf('%%')>=0) return null;
+  const url=window.SC_NEON_API||'';
+  if(!url||url.indexOf('%%')>=0) return null;
   if(!window.supabase||!window.supabase.createClient) return null;
-  _sb=window.supabase.createClient(url,key);
+  _sb=window.supabase.createClient(url);
   return _sb;
 }
 function normalizeTownCode(v){

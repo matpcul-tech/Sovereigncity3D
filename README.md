@@ -86,16 +86,15 @@ The game title screen and the facilitator dashboard both link there. Founder nam
 
 ### One-time backend setup (repo owner)
 
-Group play runs on a free [Supabase](https://supabase.com) project:
+Group play runs on a free Neon Postgres project (`sovereign-city3d`) behind a small Neon Function (`scapi`):
 
-1. Create a Supabase project, open **SQL Editor**, and run `supabase-migration.sql`, then `supabase-patch-classroom.sql` (both in this repo).
-2. In **Database → Replication**, enable Realtime on the `plots` and `saves` tables.
-3. In this repo's **Settings → Secrets and variables → Actions**, add:
-   - `VITE_SUPABASE_URL`: the project URL (Supabase Dashboard → Settings → API)
-   - `VITE_SUPABASE_ANON_KEY`: the anon public key
-4. Re-run the deploy (push to `main` or Actions → Deploy to GitHub Pages → Run workflow).
+1. The database holds the `towns`, `plots`, `saves` and `fame` tables, plus `sc_presence` for live players. Triggers on `plots`, `saves` and `towns` send change notices that the function forwards to connected browsers.
+2. The function keeps the database connection on the server. Its public URL is set as `window.SC_NEON_API` in `index.html` and `facilitator.html`, and `neon-client.js` (loaded by both pages) speaks the small part of the old Supabase client API the game uses: table reads and writes, presence, broadcast and row change events.
+3. No database credential, connection string or API key ships to the browser, and the deploy workflow no longer needs any backend secrets.
+4. The function source lives in `neon/scapi/`.
+5. To redeploy, push to `main` or use Actions, Deploy to GitHub Pages, Run workflow.
 
-Without the secrets the game still works in solo mode. A class code or town code simply plays locally.
+If `SC_NEON_API` is empty the game still works in solo mode. A class code or town code simply plays locally.
 
 ---
 
