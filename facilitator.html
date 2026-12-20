@@ -125,10 +125,10 @@ body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: 
 <body>
   <div id="fac-root"></div>
   <script>
-window.SC_SUPABASE_URL='%%SUPABASE_URL%%';
-window.SC_SUPABASE_ANON_KEY='%%SUPABASE_ANON_KEY%%';
+/* Public URL of the Sovereign City Neon Function (not a secret). */
+window.SC_NEON_API='https://br-frosty-base-bm1f028i-scapi.compute.c-18.us-east-1.aws.neon.tech';
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="neon-client.js"></script>
   <script>
 /* =========================================================
    SOVEREIGN CITY FACILITATOR DASHBOARD
@@ -583,9 +583,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   urlCode = getUrlCode();
   if (!urlCode) { renderCodeForm(); return; }
 
-  const url = window.SC_SUPABASE_URL || '', key = window.SC_SUPABASE_ANON_KEY || '';
-  if (url && url.indexOf('%%') < 0 && key && key.indexOf('%%') < 0 && window.supabase)
-    sb = window.supabase.createClient(url, key);
+  const url = window.SC_NEON_API || '';
+  if (url && url.indexOf('%%') < 0 && window.supabase)
+    sb = window.supabase.createClient(url);
 
   renderShell();
 
