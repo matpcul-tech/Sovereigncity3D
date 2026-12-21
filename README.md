@@ -1,23 +1,27 @@
 # Sovereign City 3D
 ### Build What You Own
 
-A third-person founder simulation game built for the next generation of builders. Walk the city, find a real problem, name your business, pitch your neighbors face to face, hire a team, raise funding, and build a tower with your name on it.
+A third-person founder simulation game built for kids, teens, and young adults. Walk the city, find a real problem, name your business, pitch your neighbors face to face, hire a team, raise funding, and build a tower with your name on it.
 
-**Play the demo:** [matpcul-tech.github.io/Sovereigncity3D](https://matpcul-tech.github.io/Sovereigncity3D/)
+**Play now:** [matpcul-tech.github.io/Sovereigncity3D](https://matpcul-tech.github.io/Sovereigncity3D/)
+
+Designed to help the next generation see themselves as builders — not just consumers. Pair it with the **Founder Mode** tabletop game for screen-free play that reinforces the same ideas.
 
 ---
 
 ## What It Is
 
-Sovereign City is a 3D open-world business simulation designed for kids, teens, and young adults who need to see themselves as founders before anyone tells them they can be. Built on Three.js, runs entirely in the browser with no downloads.
+Sovereign City is a 3D open-world business simulation that teaches entrepreneurship through play. Kids and teens walk a living city, make real decisions, and see the consequences. Concepts like revenue, profit, churn, equity, and resilience arrive through experience, never a lecture.
 
 **12 industries to found:** Music, Food, Tech, AI, Fashion, Acting, Agency, Infrastructure, Education, Sports, Arts, Local Services.
 
 **5 stages of growth:** Ideator → Hustler → Builder → Scaler → Sovereign.
 
-**Real economics:** Revenue, expenses, churn, equity, burn rate, automation, community investment. Every term arrives through consequence, never a lecture.
+**Real economics:** Revenue, expenses, churn, equity, burn rate, automation, community investment.
 
 **Founders Commons:** A shared co-op town in Zone 6 where every player's building appears in everyone else's world.
+
+**Companion board game:** Founder Mode is the physical tabletop version. Same stages, same vocabulary, screen-free play with friends or family.
 
 ---
 
@@ -27,7 +31,7 @@ Sovereign City is a 3D open-world business simulation designed for kids, teens, 
 
 **Desktop:** WASD or arrow keys to move. Mouse drag to look. E or Enter to interact.
 
-**Cheat sheet:**
+**First steps:**
 - Find Marcus Webb in The Grind first
 - Read the Community Board to pick your industry
 - Pitch neighbors face to face to get customers
@@ -69,14 +73,6 @@ Optional home link (fills the code and locks Home):
 
 `facilitator.html?code=HOME12` opens that same town. Class codes and town codes share one `town_code`. `?code=` is the key.
 
-### Founder Mode tabletop
-
-Founder Mode is the paper companion to the 3D browser game and the youth pilot. The print kit page hosts the board, rulebook, player mat, print cards, tokens, cheat sheet, facilitator card, and junior rules, plus one zip of those PDFs.
-
-**Print kit:** [print-kit.html](https://matpcul-tech.github.io/Sovereigncity3D/print-kit.html)
-
-The game title screen and the facilitator dashboard both link there. Founder names and codes only. The browser game does not require the paper kit.
-
 ### What players see
 
 - Other founders with the same code walking the city live, with name tags (and as dots on the minimap)
@@ -86,15 +82,16 @@ The game title screen and the facilitator dashboard both link there. Founder nam
 
 ### One-time backend setup (repo owner)
 
-Group play runs on a free Neon Postgres project (`sovereign-city3d`) behind a small Neon Function (`scapi`):
+Group play runs on a free [Supabase](https://supabase.com) project:
 
-1. The database holds the `towns`, `plots`, `saves` and `fame` tables, plus `sc_presence` for live players. Triggers on `plots`, `saves` and `towns` send change notices that the function forwards to connected browsers.
-2. The function keeps the database connection on the server. Its public URL is set as `window.SC_NEON_API` in `index.html` and `facilitator.html`, and `neon-client.js` (loaded by both pages) speaks the small part of the old Supabase client API the game uses: table reads and writes, presence, broadcast and row change events.
-3. No database credential, connection string or API key ships to the browser, and the deploy workflow no longer needs any backend secrets.
-4. The function source lives in `neon/scapi/`.
-5. To redeploy, push to `main` or use Actions, Deploy to GitHub Pages, Run workflow.
+1. Create a Supabase project, open **SQL Editor**, and run `supabase-migration.sql`, then `supabase-patch-classroom.sql` (both in this repo).
+2. In **Database → Replication**, enable Realtime on the `plots` and `saves` tables.
+3. In this repo's **Settings → Secrets and variables → Actions**, add:
+   - `VITE_SUPABASE_URL`: the project URL (Supabase Dashboard → Settings → API)
+   - `VITE_SUPABASE_ANON_KEY`: the anon public key
+4. Re-run the deploy (push to `main` or Actions → Deploy to GitHub Pages → Run workflow).
 
-If `SC_NEON_API` is empty the game still works in solo mode. A class code or town code simply plays locally.
+Without the secrets the game still works in solo mode. A class code or town code simply plays locally.
 
 ---
 
@@ -136,4 +133,4 @@ Founded by an enrolled Chickasaw citizen building sovereign infrastructure for n
 
 ## License
 
-Demo build. All rights reserved. Sovereign Shield Technologies LLC © 2026.
+All rights reserved. Sovereign Shield Technologies LLC © 2026.
