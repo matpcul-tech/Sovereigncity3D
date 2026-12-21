@@ -1,17 +1,17 @@
 # Sovereign City 3D
 ### Build What You Own
 
-A third-person founder simulation game built for kids, teens, and young adults. Walk the city, find a real problem, name your business, pitch your neighbors face to face, hire a team, raise funding, and build a tower with your name on it.
+A third-person founder simulation for kids, teens, and young adults. Walk the city, find a real problem, name your business, pitch your neighbors face to face, hire a team, raise funding, and build a tower with your name on it.
 
 **Play now:** [matpcul-tech.github.io/Sovereigncity3D](https://matpcul-tech.github.io/Sovereigncity3D/)
 
-Designed to help the next generation see themselves as builders — not just consumers. Pair it with the **Founder Mode** tabletop game for screen-free play that reinforces the same ideas.
+Designed to help young people see themselves as builders. Concepts like revenue, profit, churn, and equity arrive through play, never a lecture.
 
 ---
 
 ## What It Is
 
-Sovereign City is a 3D open-world business simulation that teaches entrepreneurship through play. Kids and teens walk a living city, make real decisions, and see the consequences. Concepts like revenue, profit, churn, equity, and resilience arrive through experience, never a lecture.
+Sovereign City is a 3D open-world business simulation that teaches entrepreneurship through consequence. Kids and teens walk a living city, make real decisions, and see the results.
 
 **12 industries to found:** Music, Food, Tech, AI, Fashion, Acting, Agency, Infrastructure, Education, Sports, Arts, Local Services.
 
@@ -19,13 +19,23 @@ Sovereign City is a 3D open-world business simulation that teaches entrepreneurs
 
 **Real economics:** Revenue, expenses, churn, equity, burn rate, automation, community investment.
 
-**Founders Commons:** A shared co-op town in Zone 6 where every player's building appears in everyone else's world.
-
-**Companion board game:** Founder Mode is the physical tabletop version. Same stages, same vocabulary, screen-free play with friends or family.
+**Founders Commons:** A shared co-op town where every player's building appears in everyone else's world.
 
 ---
 
-## How to Play
+## Founder Mode — The Tabletop Companion
+
+Founder Mode is the physical board game that teaches the same ideas without a screen. 2–6 players, ages 8+, 45–60 minutes.
+
+You start with $5,000 and a real problem. Pitch neighbors, survive market chaos, hire a team, raise funding, and build a business that eventually runs without you. The first founder whose business runs profitably for three rounds in a row, hands off, wins.
+
+**Same 12 industries. Same five stages. Same win condition: sovereignty.**
+
+Print-and-play kits (rulebook, player mats, industry cards, pitch cards, chaos deck, and facilitator guide) are available. The tabletop edition works in classrooms with no devices at all.
+
+---
+
+## How to Play (Digital)
 
 **Mobile:** Use the on-screen joystick to move. Drag the right side of the screen to look around. Tap the interact button when it appears.
 
@@ -47,7 +57,7 @@ Sovereign City is a 3D open-world business simulation that teaches entrepreneurs
 
 ## Class codes and town codes
 
-One code is one shared town. A **class code** is that code at school. A **town code** is the same kind of code at home with friends, including friends who go to a different school. The same letters join the same town. A different code is a different town.
+One code is one shared town. A **class code** is that code at school. A **town code** is the same kind of code at home with friends. The same letters join the same town.
 
 Founder names only. No accounts, no emails, no passwords. Leave the code blank to play alone on this device.
 
@@ -56,48 +66,18 @@ Founder names only. No accounts, no emails, no passwords. Leave the code blank t
 1. **Pick a class code.** Any 6 letters or numbers, for example `ROOM12`.
 2. **Share the game link** with the class:
    `https://matpcul-tech.github.io/Sovereigncity3D/?session=true&code=ROOM12&duration=40`
-   This fills in the class code, locks it to School, and runs a countdown (`duration` is minutes). Or share the plain game link and have students tap **School** and type the code.
-3. **Open the Facilitator Dashboard** on your laptop before anyone joins:
+3. **Open the Facilitator Dashboard** on your laptop:
    `https://matpcul-tech.github.io/Sovereigncity3D/facilitator.html?code=ROOM12`
-   The page explains the class code, stores founder names only, and has a student link to copy. An empty class says no students yet. Set **Today's Hustle** even before the first founder joins. That one line stays on screen in the game. The roster then shows business, stage, customers, daily profit/loss, vocabulary, insights, and last activity.
-   Each student on the session link gets a countdown (`duration` is minutes) that starts when they enter the city. The dashboard has a separate period clock. Press Start when class begins. That clock stays on the laptop.
 
 ### Home: town code
 
-Pick a town code and share it with friends. On the title screen, tap **Home** and type that code. Friends do not need to be in the same school.
-
-Use a different code from the class code if home play should stay separate. Anyone who types the class code joins the class town, at school or at home.
-
-Optional home link (fills the code and locks Home):
-`https://matpcul-tech.github.io/Sovereigncity3D/?code=HOME12&use=town`
-
-`facilitator.html?code=HOME12` opens that same town. Class codes and town codes share one `town_code`. `?code=` is the key.
-
-### What players see
-
-- Other founders with the same code walking the city live, with name tags (and as dots on the minimap)
-- Founders Commons plots claimed by anyone on that code appear in everyone's world instantly
-- The Hall of Fame ranks the fastest founders to reach Sovereignty
-- Progress saves to the cloud under the code plus founder name, so any device can resume
-
-### One-time backend setup (repo owner)
-
-Group play runs on a free [Supabase](https://supabase.com) project:
-
-1. Create a Supabase project, open **SQL Editor**, and run `supabase-migration.sql`, then `supabase-patch-classroom.sql` (both in this repo).
-2. In **Database → Replication**, enable Realtime on the `plots` and `saves` tables.
-3. In this repo's **Settings → Secrets and variables → Actions**, add:
-   - `VITE_SUPABASE_URL`: the project URL (Supabase Dashboard → Settings → API)
-   - `VITE_SUPABASE_ANON_KEY`: the anon public key
-4. Re-run the deploy (push to `main` or Actions → Deploy to GitHub Pages → Run workflow).
-
-Without the secrets the game still works in solo mode. A class code or town code simply plays locally.
+Pick a town code and share it with friends. On the title screen, tap **Home** and type that code.
 
 ---
 
 ## Trailer Mode
 
-A five-act, 30-second cinematic commercial the game films by itself: letterbox bars, on-screen captions, music shifts, fireworks, and a title card. Load a game with a named business first (the business name appears on the tower in the final act).
+A five-act, 30-second cinematic commercial the game films by itself. Load a game with a named business first.
 
 **Desktop:** open the browser console (F12) and run:
 ```javascript
@@ -105,9 +85,7 @@ Trailer.start()
 ```
 Capture with OBS Studio (1080p, 60 fps).
 
-**Mobile (no console needed):** open the game with `?trailer=true`:
-`https://matpcul-tech.github.io/Sovereigncity3D/?trailer=true`
-Continue your save, then start your phone's screen recorder during the 5-second on-screen countdown. When the trailer ends, your game resumes untouched.
+**Mobile:** open the game with `?trailer=true` and use your phone's screen recorder.
 
 ---
 
